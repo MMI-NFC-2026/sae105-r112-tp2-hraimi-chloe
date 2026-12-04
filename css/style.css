@@ -1,1 +1,53 @@
 /* code css à faire */
+
+.menu { /* permet de modifier la taille du menu, ici il couvre tout l'écran*/
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+html:has(.menu:popover-open) { /* ajout d'overflow pour empêcher l'utilisateur de scroller vers la page arrière lorsque le menu est ouvert*/
+  overflow: hidden;
+}
+
+.burger { /* ajout de la propriété cursor pour changer l'apparence du curseur, afin de montrer que l'utilisateur peut cliquer sur le menu*/
+  cursor: pointer;
+}
+
+.menu { /* ajout de transition et des paramètres correspondant (opacity) pour changer la vitesse de transition*/
+  transition: 400ms allow-discrete;
+  opacity: 0;
+}
+
+.menu:popover-open { /* propriété correspondant au menu visible */
+  opacity: 1;
+}
+
+/* déclaration @starting-style permet d'avoir une animation avec opacité*/
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+  }  
+}
+
+/* À l'ouverture, même position « hamburger » */
+@starting-style {
+  .menu:popover-open .burger--close {
+    transform: none;
+  }
+}
+
+.menu:popover-open .burger--close {
+  transform: rotate(90deg); /*cette commande change la position de l'hamburger en fonction du degrès souhaité*/ 
+  transition: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) { /*désactive les transitions en fonction des préférences de l'utilisateur*/ 
+  .menu,
+  .menu .burger--close {
+    transition: none;
+  }
+}
+
+
+
